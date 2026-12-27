@@ -24,3 +24,5 @@ Créer une « release » GitHub avec deux fichiers nommés exactement `LeVoyageD
 - Voix de synthèse de la vidéo : Piper, voix Siwis (SIWIS French Speech Synthesis Database, CC-BY 4.0).
 
 Personnages, dialogues et fêtes : fiction. Objets, tenues et bâtiments : évocations stylisées, à faire relire par un spécialiste.
+
+`google9e15cf2b8ebd72a3.html` prouve à Google que le site appartient au compte du projet : ne pas le supprimer.
