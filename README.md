@@ -12,7 +12,7 @@ Les textes et les listes sont dans `construire.mjs`, le style dans `style.css`. 
 node construire.mjs
 ```
 
-`index.html` est refait. La page ne dépend d'aucune bibliothèque.
+`index.html`, `robots.txt` et `sitemap.xml` sont refaits. La page ne dépend d'aucune bibliothèque.
 
 ## Publier une nouvelle version du jeu
 Créer une « release » GitHub avec deux fichiers nommés exactement `LeVoyageDesGriots.exe` et `LeVoyageDesGriots.apk` : les boutons de la page mènent toujours à la dernière. Changer ensuite le numéro et la taille dans `construire.mjs`.

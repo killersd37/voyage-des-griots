@@ -13,13 +13,24 @@ const jeux = [["weaving", "Tissage", 1], ["balafon", "Balafon", 1], ["korhogo", 
 const bord = (c, pts) => `<svg class="bord" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V${pts.map((y, i) => `${y}L${Math.round(((i + 1) * 1200) / pts.length)} `).join("")}${pts[0]}V60Z" fill="${c}"/></svg>`;
 const fleche = `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M5 9l5 5 5-5M3 18h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const lecture = `<svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 2l14 8-14 8z" fill="currentColor"/></svg>`;
+const donnees = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", name: "Le Voyage des Griots", alternateName: ["Voyage des Griots", "Le Voyage des Griots 3D"], url: "__SITE__/", inLanguage: "fr" },
+  { "@type": ["VideoGame", "SoftwareApplication"], name: "Le Voyage des Griots", alternateName: "Le Voyage des Griots 3D", url: "__SITE__/", image: "__SITE__/img/partage.jpg",
+    description: "Jeu d'aventure 3D à la rencontre des cultures de Côte d'Ivoire : quatre territoires, douze griots et seize objets culturels.",
+    genre: "Aventure", applicationCategory: "GameApplication", operatingSystem: "Windows, Android, navigateur web", gamePlatform: ["Navigateur web", "Windows", "Android"], playMode: "SinglePlayer",
+    inLanguage: ["fr", "en"], softwareVersion: "1.7", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "XOF" }, sameAs: [JEU, DEPOT] },
+  { "@type": "VideoObject", name: "Le Voyage des Griots : vidéo d'annonce", description: "Une minute pour découvrir le jeu, ses territoires, ses griots et ses mini-jeux.", thumbnailUrl: "__SITE__/img/partage.jpg", contentUrl: "__SITE__/video/annonce.mp4", uploadDate: "2026-12-27T21:00:00+00:00", duration: "PT1M" },
+] };
 const html = `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le Voyage des Griots</title>
-<meta name="description" content="Un jeu d'aventure 3D à la rencontre des cultures de Côte d'Ivoire. Joue en ligne, ou télécharge la version Windows ou Android.">
+<title>Le Voyage des Griots : jeu 3D sur les cultures de Côte d'Ivoire</title>
+<meta name="description" content="Le Voyage des Griots est un jeu d'aventure 3D gratuit à la rencontre des cultures de Côte d'Ivoire. Joue en ligne ou télécharge-le pour Windows et Android.">
+<link rel="canonical" href="__SITE__/">
+<meta property="og:site_name" content="Le Voyage des Griots">
+<script type="application/ld+json">${JSON.stringify(donnees)}</script>
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Le Voyage des Griots">
 <meta property="og:description" content="Pars à la rencontre des cultures de Côte d'Ivoire, en jouant.">
@@ -75,4 +86,7 @@ ${bord("#F3E0B8", [30, 12, 26, 8, 34, 16, 28, 10, 24])}
 </body>
 </html>
 `;
-writeFileSync("index.html", html.replaceAll("__SITE__", process.env.SITE || "https://voyage-des-griots.vercel.app"));
+const SITE = process.env.SITE || "https://voyage-des-griots.vercel.app";
+writeFileSync("index.html", html.replaceAll("__SITE__", SITE));
+writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
